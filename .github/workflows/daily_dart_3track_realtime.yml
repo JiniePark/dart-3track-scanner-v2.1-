@@ -1,0 +1,58 @@
+name: DART 3-Track Real-time Signal Alert
+
+on:
+  schedule:
+    # 평일 07:00~18:00 KST 10분 간격:
+    # UTC 22:00~23:50 (일~목) = 07:00~08:50 KST (월~금)
+    - cron: '*/10 22-23 * * 0-4'
+    # UTC 00:00~08:50 (월~금) = 09:00~17:50 KST (월~금)
+    - cron: '*/10 0-8 * * 1-5'
+    # UTC 09:00 (월~금) = 18:00 KST (월~금)
+    - cron: '0 9 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dart-3track-git-push
+  cancel-in-progress: false
+
+jobs:
+  run-realtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Real-time Disclosure Scan
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          NAVER_USER: ${{ secrets.NAVER_USER }}
+          NAVER_PW: ${{ secrets.NAVER_PW }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
+        run: python -u scanner.py --mode realtime
+
+      - name: Commit Alerted State (Prevent Duplicate Emails)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add cache/alerted_rcept_nos.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update alerted rcept_nos [skip ci]"
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" || true
+            git push || true
+          fi
