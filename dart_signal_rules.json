@@ -1,0 +1,195 @@
+{
+  "version": "2.1",
+  "semantic_colors": {
+    "blue": "#1d4ed8",
+    "green": "#15803d",
+    "red": "#dc2626",
+    "purple": "#7e22ce",
+    "black": "#111827"
+  },
+  "tables": [
+    {
+      "table_key": "T1_BUYBACK_BURN",
+      "title": "표 1. 자사주 소각 · 취득 시그널",
+      "header_color": "#15803d",
+      "guru_focus": "단융핑(주주환원·EPS 영구 상승) · 이래학(소각 목적 여부 구분)"
+    },
+    {
+      "table_key": "T2_ORDER_WIN",
+      "title": "표 2. 대규모 단일판매 · 공급계약",
+      "header_color": "#1d4ed8",
+      "guru_focus": "최고민수(매출 대비 20%↑ 초대형 수주·기재정정 구분) · 버핏(선급금·수익성)"
+    },
+    {
+      "table_key": "T3_EARNINGS_CAPEX",
+      "title": "표 3. 잠정실적 · 손익구조 30%(15%) 변경 & 신규시설투자",
+      "header_color": "#1d4ed8",
+      "guru_focus": "최고민수(실적주 최소 6개월 보유) · 버핏(자기자본 조달·본업 ROE)"
+    },
+    {
+      "table_key": "T4_STAKE_TENDER",
+      "title": "표 4. 공개매수 · 5% 대량보유(경영참여 · 일반)",
+      "header_color": "#7e22ce",
+      "guru_focus": "이래학(일반보고서 vs 약식 단순투자) · 리루(지배구조·저평가 자산 촉매)"
+    },
+    {
+      "table_key": "T5_VALUEUP_DIV",
+      "title": "표 5. 기업가치제고(밸류업) · 현금배당",
+      "header_color": "#15803d",
+      "guru_focus": "단융핑(배당 지속성·배당기준일) · 멍거(안전마진·저부채)"
+    },
+    {
+      "table_key": "T6_CONTEXT_FINANCE",
+      "title": "표 6. 유상증자 · CB/BW · 최대주주변경 (맥락 판독 필수)",
+      "header_color": "#7e22ce",
+      "guru_focus": "최고민수(하단 '기타 투자판단에 참고할 사항' 검증) · 김수현(SI/PEF vs 리픽싱)"
+    },
+    {
+      "table_key": "T7_BEARISH_ALERT",
+      "title": "표 7. 자사주처분 · 전환청구 오버행 · 중대악재 경보",
+      "header_color": "#dc2626",
+      "guru_focus": "김수현(물량폭탄·희석 충격) · 멍거(부실·거래정지 즉시 회피)"
+    }
+  ],
+  "patterns": [
+    {
+      "code": "BUYBACK_BURN",
+      "pattern_id": "[P-01A]",
+      "table_key": "T1_BUYBACK_BURN",
+      "category": "BULLISH",
+      "label": "주식소각·자사주 영구소각",
+      "regex": "(주식소각결정|자기주식\\s*소각)",
+      "horizon": "T+1 ~ T+60 (중기 리레이팅)",
+      "check_note": "기취득 보유 자사주 소각인지 장내 추가 취득 후 소각인지 원문 확인"
+    },
+    {
+      "code": "BUYBACK_ACQUIRE",
+      "pattern_id": "[P-01B]",
+      "table_key": "T1_BUYBACK_BURN",
+      "category": "BULLISH",
+      "label": "자기주식 취득·신탁계약",
+      "regex": "(자기주식\\s*취득\\s*결정|자기주식취득신탁계약체결)",
+      "exclude_regex": "(결과보고서|해지|처분)",
+      "horizon": "T+1 ~ T+60 (수급·환원 모멘텀)",
+      "check_note": "소각 목적 명시 여부 및 취득예정금액/시총 비율 확인"
+    },
+    {
+      "code": "BIG_CONTRACT",
+      "pattern_id": "[P-02]",
+      "table_key": "T2_ORDER_WIN",
+      "category": "BULLISH",
+      "label": "단일판매·공급계약 체결",
+      "regex": "(단일판매[ㆍ·\\s]*공급계약체결|단일판매\\s*공급계약)",
+      "exclude_regex": "(해지|철회)",
+      "horizon": "T+1 ~ T+20 (단기~1개월)",
+      "check_note": "매출 대비 10%↑(20%↑ 초대형 수주), 선급금 유무 및 [기재정정] 여부 점검"
+    },
+    {
+      "code": "EARNINGS_SURPRISE",
+      "pattern_id": "[P-03]",
+      "table_key": "T3_EARNINGS_CAPEX",
+      "category": "BULLISH",
+      "label": "잠정실적·손익구조 30%(15%) 변경",
+      "regex": "(영업\\(잠정\\)실적|매출액또는손익구조\\s*30%\\(대규모법인은\\s*15%\\)이상변경)",
+      "horizon": "최소 6개월 이상 (실적성장주 트랙)",
+      "check_note": "영업이익 YoY +30%↑ 급증 및 일회성 이익 제외 본업 성장 검증"
+    },
+    {
+      "code": "CAPEX_EXPAND",
+      "pattern_id": "[P-04]",
+      "table_key": "T3_EARNINGS_CAPEX",
+      "category": "BULLISH",
+      "label": "신규시설투자·유형자산 취득",
+      "regex": "(신규시설투자등|유형자산취득결정)",
+      "horizon": "T+20 ~ T+60 (1~3개월)",
+      "check_note": "자기자본 10%↑ 규모 및 차입금이 아닌 자체 현금 조달 여부 확인"
+    },
+    {
+      "code": "TENDER_OFFER",
+      "pattern_id": "[P-05A]",
+      "table_key": "T4_STAKE_TENDER",
+      "category": "BULLISH",
+      "label": "공개매수·자진상폐",
+      "regex": "(공개매수신고서|공개매수|상장폐지신청)",
+      "exclude_regex": "(공개매수결과보고서)",
+      "horizon": "T+1 ~ T+20 (하방 경직성·프리미엄)",
+      "check_note": "공개매수가·안분비례 여부·결제일 확인 (결과보고서 제외)"
+    },
+    {
+      "code": "MAJOR_STAKE_5PCT",
+      "pattern_id": "[P-05B]",
+      "table_key": "T4_STAKE_TENDER",
+      "category": "BULLISH",
+      "label": "5% 대량보유 상황보고서",
+      "regex": "(주식등의대량보유상황보고서)",
+      "exclude_regex": "(약식)",
+      "horizon": "T+1 ~ T+20 (수급·지배구조 모멘텀)",
+      "check_note": "보유목적 '경영권 영향' vs 단순 상여금/특수관계인 내부 이동 구분"
+    },
+    {
+      "code": "VALUEUP_PLAN",
+      "pattern_id": "[P-06A]",
+      "table_key": "T5_VALUEUP_DIV",
+      "category": "BULLISH",
+      "label": "기업가치제고 계획(밸류업)",
+      "regex": "(기업가치\\s*제고\\s*계획)",
+      "exclude_regex": "(예고)",
+      "horizon": "T+20 ~ T+60+ (중장기 재평가)",
+      "check_note": "구체적 소각·배당성향 수치 및 실행 기한 포함 여부 확인"
+    },
+    {
+      "code": "CASH_DIVIDEND",
+      "pattern_id": "[P-06B]",
+      "table_key": "T5_VALUEUP_DIV",
+      "category": "BULLISH",
+      "label": "현금·현물배당 결정",
+      "regex": "(현금[ㆍ·\\s]*현물배당결정|현금배당결정)",
+      "exclude_regex": "(주주명부폐쇄|철회)",
+      "horizon": "T+1 ~ 배당기준일 (배당 수익률 모멘텀)",
+      "check_note": "주당배당금·시가배당률 및 배당기준일(T+2 결제일) 확인"
+    },
+    {
+      "code": "RIGHTS_OR_MAJOR_CHANGE",
+      "pattern_id": "[P-07A]",
+      "table_key": "T6_CONTEXT_FINANCE",
+      "category": "CONTEXT",
+      "label": "유상증자·최대주주 변경 (맥락 판독)",
+      "regex": "(유상증자결정|최대주주변경)",
+      "exclude_regex": "(철회)",
+      "horizon": "조건부 분기 (제3자배정 SI/PEF=상승 / 주주배정=하락)",
+      "check_note": "하단 '기타 투자판단에 참고할 사항'에서 배정대상자 및 자금용도 검증"
+    },
+    {
+      "code": "MEZZANINE_ISSUE",
+      "pattern_id": "[P-07C]",
+      "table_key": "T6_CONTEXT_FINANCE",
+      "category": "CONTEXT",
+      "label": "CB·BW·EB 발행 결정 (희석 점검)",
+      "regex": "(전환사채권발행결정|신주인수권부사채권발행결정|교환사채권발행결정)",
+      "exclude_regex": "(철회)",
+      "horizon": "하락·오버행 주의 (T+5 ~ T+60)",
+      "check_note": "표면이자 0% + 리픽싱 + 운영자금 조달 여부 확인"
+    },
+    {
+      "code": "TREASURY_DUMP_OVERHANG",
+      "pattern_id": "[P-08A]",
+      "table_key": "T7_BEARISH_ALERT",
+      "category": "BEARISH",
+      "label": "자사주 처분 · 전환청구권 행사 오버행",
+      "regex": "(자기주식처분결정|전환청구권행사|신주인수권행사|의무보유반환)",
+      "horizon": "단기 하락 압박 (T+1 ~ T+20 / 상장예정일 전후)",
+      "check_note": "발행주식총수 대비 물량 3%↑ 및 교환사채/시장매각 목적 여부 점검"
+    },
+    {
+      "code": "CRITICAL_DISTRESS",
+      "pattern_id": "[P-08B]",
+      "table_key": "T7_BEARISH_ALERT",
+      "category": "BEARISH",
+      "label": "횡령·영업정지·감사의견·불성실공시 경보",
+      "regex": "(횡령[ㆍ·]배임혐의발생|영업정지|회생절차개시신청|감사의견비적정|불성실공시법인지정|관리종목지정)",
+      "exclude_regex": "(해제|예고취소)",
+      "horizon": "급락 / 거래정지 위험 (즉시 회피)",
+      "check_note": "상장폐지 실질심사 직결 시그널 (보유 종목 포착 시 즉시 매도 검토)"
+    }
+  ]
+}
