@@ -1,29 +1,57 @@
 {
-  "updated_at": "2026-12-29 08:56 KST",
+  "updated_at": "2026-12-30 08:53 KST",
   "mode": "scheduled",
   "dry_run": false,
-  "hit_count": 1,
+  "hit_count": 3,
   "email_sent": true,
   "top_signals": [
     {
-      "stock_code": "033290",
-      "corp_name": "로젠",
-      "pattern_id": "[P-05B]",
-      "signal_label": "5% 대량보유 상황보고서",
-      "total_30": 13.0,
-      "pbr": 0.2,
-      "per": 27.56,
+      "stock_code": "012630",
+      "corp_name": "HDC",
+      "pattern_id": "[P-02C]",
+      "signal_label": "단일판매·공급계약 체결",
+      "total_30": 16.0,
+      "pbr": 0.36,
+      "per": 2.99,
+      "div_yield_pct": 1.88,
+      "detail_summary": "소규모 수주(9.8%) · 선급금 유 [기재정정: 증액 여부 필수 확인]",
+      "horizon": "T+1 ~ T+20 (단기~1개월)",
+      "rcept_no": "20261230800012",
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800012"
+    },
+    {
+      "stock_code": "294870",
+      "corp_name": "IPARK현대산업개발",
+      "pattern_id": "[P-02C]",
+      "signal_label": "단일판매·공급계약 체결",
+      "total_30": 16.0,
+      "pbr": 0.5,
+      "per": 7.06,
+      "div_yield_pct": 2.56,
+      "detail_summary": "소규모 수주(9.8%) · 선급금 유 [기재정정: 증액 여부 필수 확인]",
+      "horizon": "T+1 ~ T+20 (단기~1개월)",
+      "rcept_no": "20261230800002",
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800002"
+    },
+    {
+      "stock_code": "013360",
+      "corp_name": "일성건설",
+      "pattern_id": "[P-02C]",
+      "signal_label": "단일판매·공급계약 체결",
+      "total_30": 10.5,
+      "pbr": 0.89,
+      "per": 19.79,
       "div_yield_pct": null,
-      "detail_summary": "경영권 영향 목적 5% 일반보고 확인",
-      "horizon": "T+1 ~ T+20 (수급·지배구조 모멘텀)",
-      "rcept_no": "20261229000009",
-      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261229000009"
+      "detail_summary": "소규모 수주(6.8%) · 선급금 유 [기재정정: 증액 여부 필수 확인]",
+      "horizon": "T+1 ~ T+20 (단기~1개월)",
+      "rcept_no": "20261230800014",
+      "dart_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261230800014"
     }
   ],
   "track_counts": {
-    "Track A": 1,
+    "Track A": 2,
     "Track B": 0,
     "Track C": 0
   },
-  "urgent_count": 21
+  "urgent_count": 22
 }
